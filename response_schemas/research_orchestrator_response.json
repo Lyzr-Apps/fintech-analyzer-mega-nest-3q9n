@@ -1,0 +1,126 @@
+{
+  "agent_name": "Research Orchestrator",
+  "agent_id": "69a28404b465805dc60ec8e4",
+  "description": "Coordinates all research sub-agents, aggregates findings from news, documents, and sentiment analysis into a unified trend report with actionable insights",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "research_query": "string",
+    "cross_source_trends": [
+      {
+        "trend": "string",
+        "confidence_score": "number",
+        "supporting_sources": [
+          "string"
+        ],
+        "description": "string",
+        "impact_level": "string"
+      }
+    ],
+    "news_findings": {
+      "summary": "string",
+      "top_stories": [
+        "string"
+      ],
+      "key_themes": [
+        "string"
+      ]
+    },
+    "document_findings": {
+      "summary": "string",
+      "key_insights": [
+        "string"
+      ],
+      "historical_context": "string"
+    },
+    "sentiment_findings": {
+      "summary": "string",
+      "overall_sentiment": "string",
+      "sentiment_score": "number",
+      "key_narratives": [
+        "string"
+      ]
+    },
+    "key_risks": [
+      {
+        "risk": "string",
+        "severity": "string",
+        "mitigation": "string"
+      }
+    ],
+    "actionable_recommendations": [
+      {
+        "recommendation": "string",
+        "priority": "string",
+        "rationale": "string"
+      }
+    ],
+    "overall_confidence": "number",
+    "data_freshness": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "research_query": "sample string",
+    "cross_source_trends": [
+      {
+        "trend": "sample string",
+        "confidence_score": 0,
+        "supporting_sources": [
+          "sample string"
+        ],
+        "description": "sample string",
+        "impact_level": "sample string"
+      }
+    ],
+    "news_findings": {
+      "summary": "sample string",
+      "top_stories": [
+        "sample string"
+      ],
+      "key_themes": [
+        "sample string"
+      ]
+    },
+    "document_findings": {
+      "summary": "sample string",
+      "key_insights": [
+        "sample string"
+      ],
+      "historical_context": "sample string"
+    },
+    "sentiment_findings": {
+      "summary": "sample string",
+      "overall_sentiment": "sample string",
+      "sentiment_score": 0,
+      "key_narratives": [
+        "sample string"
+      ]
+    },
+    "key_risks": [
+      {
+        "risk": "sample string",
+        "severity": "sample string",
+        "mitigation": "sample string"
+      }
+    ],
+    "actionable_recommendations": [
+      {
+        "recommendation": "sample string",
+        "priority": "sample string",
+        "rationale": "sample string"
+      }
+    ],
+    "overall_confidence": 0,
+    "data_freshness": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

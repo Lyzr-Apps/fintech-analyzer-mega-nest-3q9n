@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Research Query", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "Research Orchestrator", "nodeCategory": "agent"},
+    {"id": "news_agent", "type": "Agent", "label": "News & Media Agent", "nodeCategory": "agent"},
+    {"id": "document_agent", "type": "Agent", "label": "Document Insights Agent", "nodeCategory": "agent"},
+    {"id": "sentiment_agent", "type": "Agent", "label": "Social Sentiment Agent", "nodeCategory": "agent"},
+    {"id": "gmail_agent", "type": "Agent", "label": "Gmail Delivery Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Analysis Report", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "news_agent"},
+    {"source": "manager_agent", "target": "document_agent"},
+    {"source": "manager_agent", "target": "sentiment_agent"},
+    {"source": "manager_agent", "target": "output_node"},
+    {"source": "input_node", "target": "gmail_agent"}
+  ],
+  "agents": {
+    "research_orchestrator": {
+      "id": "69a28404b465805dc60ec8e4",
+      "name": "Research Orchestrator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69a283bee72641e0c6070aaa",
+        "69a283dbad98307a3fb27953",
+        "69a283bee72641e0c6070aac"
+      ]
+    },
+    "news_media_agent": {
+      "id": "69a283bee72641e0c6070aaa",
+      "name": "News & Media Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "document_insights_agent": {
+      "id": "69a283dbad98307a3fb27953",
+      "name": "Document Insights Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "has_knowledge_base": true,
+      "rag_id": "69a283bef572c99c0ffbe5cb"
+    },
+    "social_sentiment_agent": {
+      "id": "69a283bee72641e0c6070aac",
+      "name": "Social Sentiment Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "gmail_delivery_agent": {
+      "id": "69a283ecc36765d79726f136",
+      "name": "Gmail Delivery Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  }
+}

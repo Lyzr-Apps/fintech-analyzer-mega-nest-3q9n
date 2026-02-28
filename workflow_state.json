@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "created_at": "2026-02-28",
+  "agent_ids": {
+    "research_orchestrator": "69a28404b465805dc60ec8e4",
+    "news_media_agent": "69a283bee72641e0c6070aaa",
+    "document_insights_agent": "69a283dbad98307a3fb27953",
+    "social_sentiment_agent": "69a283bee72641e0c6070aac",
+    "gmail_delivery_agent": "69a283ecc36765d79726f136"
+  },
+  "rag_ids": {
+    "fintech_research_docs": "69a283bef572c99c0ffbe5cb"
+  },
+  "knowledge_bases": [
+    {
+      "name": "fintech_research_docs",
+      "rag_id": "69a283bef572c99c0ffbe5cb",
+      "rag_name": "fintechresearchdocsqtdc",
+      "linked_agent": "document_insights_agent",
+      "linked_agent_id": "69a283dbad98307a3fb27953"
+    }
+  ],
+  "manager_sub_agent_mapping": {
+    "manager_id": "69a28404b465805dc60ec8e4",
+    "sub_agent_ids": [
+      "69a283bee72641e0c6070aaa",
+      "69a283dbad98307a3fb27953",
+      "69a283bee72641e0c6070aac"
+    ]
+  },
+  "tool_integrations": {
+    "gmail_delivery_agent": {
+      "agent_id": "69a283ecc36765d79726f136",
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "actions": ["GMAIL_SEND_EMAIL"]
+        }
+      ]
+    }
+  }
+}
